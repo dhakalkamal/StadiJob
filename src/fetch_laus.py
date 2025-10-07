@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-# --- tiny delimiter sniffer ---------------------------------------------------
+
 def _read_any(path):
     path = Path(path)
     with path.open("r", errors="ignore") as f:
