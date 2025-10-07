@@ -3,9 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 import requests, pandas as pd
 from typing import Dict, List, Tuple
+from dotenv import load_dotenv, find_dotenv
 
-# ---- Put your real FRED API key here (or pass via --api_key) ----
-FRED_API_KEY = "f29ba879646fe40ca5ce10d14d525fa5"
+
+# Load variables from .env if present (searched upward from cwd)
+load_dotenv(find_dotenv())
+
+FRED_API_KEY = os.getenv("FRED_API_KEY")  
 
 # Two-digit FIPS -> USPS postal (exclude Puerto Rico to avoid 400 on PRICLAIMS)
 FIPS2POSTAL: Dict[str, str] = {
